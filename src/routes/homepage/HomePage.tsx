@@ -10,15 +10,21 @@ const HomePage = () => {
   const [itemOffset, setItemOffset] = useState(0);
   const [isModalOpen, setisModalOpen] = useState(false);
   const [sliderIndex, setSliderIndex] = useState(0);
+
   const pageCount = Math.ceil(GalleryData.length / 12);
   const endOffset = itemOffset + 12;
   const sliderImage = GalleryData[sliderIndex];
-  const currentImages = useMemo(() => GalleryData.slice(itemOffset, endOffset), [itemOffset, endOffset]);
+
+  const currentImages = useMemo(
+    () => GalleryData.slice(itemOffset, endOffset),
+    [itemOffset, endOffset]
+  );
 
   const handleSliderImg = (id: number) => {
     const index = GalleryData.findIndex((val) => val.id === id);
     setSliderIndex(index);
   };
+
   const handleNextClick = () => {
     if (sliderIndex === GalleryData.length) {
       setSliderIndex(0);
@@ -48,12 +54,38 @@ const HomePage = () => {
   };
 
   useEffect(() => {
-    document.title = "Gallery | Travel with Catherine";
+    document.title = "Katie Gabe | Marine Biology & Photography";
   }, []);
 
   return (
     <article className="col-span-5 md:col-span-4 min-h-screen scrollbar-hide">
-      <Images currentImages={currentImages} toggle={toggle} handleSliderImg={handleSliderImg} />
+
+      {/* Personal introduction */}
+      <section className="px-6 py-12 md:px-12">
+        <h1 className="text-3xl md:text-4xl font-semibold">
+          Marine biologist, photographer, and lover of the natural world.
+        </h1>
+
+        <p className="mt-4 max-w-2xl text-base leading-relaxed">
+          I'm Katie Gabe, a marine biology graduate student interested in
+          marine conservation, ocean pollution, and the ecosystems and
+          wildlife that make our oceans extraordinary.
+        </p>
+
+        <p className="mt-3 max-w-2xl text-base leading-relaxed">
+          Through research, photography, and exploration, I hope to
+          contribute to a better understanding and appreciation of the
+          natural world.
+        </p>
+      </section>
+
+      {/* Existing photography gallery */}
+      <Images
+        currentImages={currentImages}
+        toggle={toggle}
+        handleSliderImg={handleSliderImg}
+      />
+
       <section className="flex flex-col items-center w-full">
         <ReactPaginate
           className="pagination"
@@ -65,19 +97,22 @@ const HomePage = () => {
           previousLabel="&#60;"
         />
       </section>
+
       {isModalOpen && (
-        <section className="img-modal w-screen h-screen fixed z-30 top-0 left-0 flex  justify-center bg-rgba(255, 255, 255, .15) backdrop-blur-sm">
+        <section className="img-modal w-screen h-screen fixed z-30 top-0 left-0 flex justify-center bg-rgba(255, 255, 255, .15) backdrop-blur-sm">
           <button
             onClick={toggle}
             className="top-4 right-4 z-40 absolute flex justify-center items-center bg-black p-2 rounded-full w-10 h-10 font-bold text-gray-200 text-2xl hover:-rotate-90 transition duration-500">
             X
           </button>
+
           <button
             onClick={handlePrevClick}
             className="top-1/2 left-8 z-40 absolute flex justify-center items-center bg-black hover:bg-opacity-75 p-6 rounded-full w-10 h-10 font-bold text-gray-200 text-xl transition"
             data-type="prev">
             &lt;
           </button>
+
           <section className="relative flex items-center aspect-square slider-container">
             <img
               key={sliderImage.id}
@@ -88,6 +123,7 @@ const HomePage = () => {
               height="900"
             />
           </section>
+
           <button
             onClick={handleNextClick}
             className="top-1/2 right-8 z-40 absolute flex justify-center items-center bg-black hover:bg-opacity-75 p-6 rounded-full w-10 h-10 font-bold text-gray-200 text-xl transition"
